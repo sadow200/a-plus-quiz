@@ -93,6 +93,7 @@ header,.controls,.progress,.stats,main>div,main>p{display:none !important}
 .ppage.c6 .pcard .pf{font-size:13.5px}
 .psingle{display:flex;flex-direction:column;justify-content:center}
 .pback{display:flex;flex-direction:column;justify-content:center}
+.pblank{border:none !important;background:none !important;padding:0 !important;box-shadow:none !important}
 .ppage.c12 .pback .pn{font-size:16px}
 .ppage.c12 .pback .pf{font-size:13px}
 .ppage.c6 .pback .pn{font-size:17px}
@@ -457,10 +458,9 @@ function buildPrint(){
     for(let i=0;i<ids.length;i+=per){
       const chunk=ids.slice(i,i+per);
       h+='<div class="ppage '+cls+'">'; chunk.forEach(di=>{h+=front(di);}); h+='</div>';
-      let bchunk;
-      if(chunk.length===per){ bchunk=new Array(per); for(let j=0;j<per;j++){ const r=Math.floor(j/cols), c=j%cols; bchunk[r*cols+(cols-1-c)]=chunk[j]; } }
-      else bchunk=chunk.slice();
-      h+='<div class="ppage '+cls+'">'; bchunk.forEach(di=>{h+=back(di,w);}); h+='</div>';
+      const bslot=new Array(per).fill(null);
+      chunk.forEach((di,j)=>{ const r=Math.floor(j/cols), c=j%cols; bslot[r*cols+(cols-1-c)]=di; });
+      h+='<div class="ppage '+cls+'">'; bslot.forEach(di=>{h+=(di===null?'<div class="pcard pblank"></div>':back(di,w));}); h+='</div>';
     }
   }
   document.getElementById('printArea').innerHTML=h;
